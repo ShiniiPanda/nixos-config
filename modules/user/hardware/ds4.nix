@@ -1,1 +1,1 @@
-{ pkgs, lib, ... }: { home.packages = with pkgs; [ python314Packages.ds4drv ]; }
+{ pkgs, lib, ... }: { home.packages = with pkgs; [ python313Packages.ds4drv ]; }
