@@ -7,7 +7,7 @@ let
     (builtins.filter (f: builtins.match imageRegex f != null)
       (builtins.attrNames
         (builtins.readDir ../../../themes/${userSettings.theme})));
-  imageExists = if file == "" then false else true;
+  imageExists = if image == "" then false else true;
 
   themeYAML = ../../../themes/${userSettings.theme}/theme.yaml;
   themeJSON = ../../../themes/${userSettings.theme}/theme.json;
@@ -21,12 +21,12 @@ let
   polarity = lib.removeSuffix "\n"
     (builtins.readFile ../../../themes/${userSettings.theme}/polarity.txt);
 
-  background = if !fileExists then
+  background = if !imageExists then
     builtins.readFile ../../../themes/${userSettings.theme}/background.txt
   else
     "";
 
-  background256 = if !fileExists then
+  background256 = if !imageExists then
     builtins.readFile ../../../themes/${userSettings.theme}/backgroundsha256.txt
   else
     "";
@@ -34,8 +34,8 @@ let
 in {
   # Credit goes to librephoenix aka Emmet for helping me with organizing my styles!
   stylix.enable = true;
-  stylix.image = if fileExists then
-    ../../../themes/${userSettings.theme}/${file}
+  stylix.image = if imageExists then
+    ../../../themes/${userSettings.theme}/${image}
   else
     fetchurl {
       url = background;
