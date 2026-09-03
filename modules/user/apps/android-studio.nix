@@ -1,9 +1,7 @@
-{ pkgs, ...}:
+{ pkgs-stable, ... }:
 
 {
 
-  home.packages = with pkgs; [
-    android-studio
-  ];
+  home.packages = with pkgs-stable; [ android-studio ];
 
 }

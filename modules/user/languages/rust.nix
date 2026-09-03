@@ -2,8 +2,9 @@
 {
 
   home.packages = with pkgs; [
-    rustup
     gcc
+    rustc
+    cargo
   ];
 
 }

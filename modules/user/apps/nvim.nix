@@ -23,6 +23,8 @@ in
     # ];
     withRuby = true;
     withPython3 = true;
+    sideloadInitLua = true;
+    extraPackages = with pkgs; [ tree-sitter ];
   };
 
   # home.file.".config/nvim".source = configDirectory;
