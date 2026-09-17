@@ -10,8 +10,8 @@
     ./hardware-configuration.nix
     ../../../modules/system/apps/steam.nix
     ../../../modules/system/apps/warp.nix
-    ../../../modules/system/apps/spicetify.nix
     ../../../modules/system/apps/droidcam.nix
+    ../../../modules/system/apps/spicetify.nix
     ../../../modules/system/hardware/bluetooth.nix
     ../../../modules/system/style/stylix.nix
     ../../../modules/system/hardware/asus-utils.nix
@@ -31,6 +31,8 @@
     useOSProber = true;
     efiSupport = true;
   };
+
+  boot.kernelPackages = pkgs.linuxPackages_7_1;
 
   networking.hostName = "nixos"; # Define your hostname.
   # Pick only one of the below networking options.

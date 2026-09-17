@@ -251,8 +251,8 @@ in {
         # "${super}, mouse_down, workspace, e+1"
         # "${super}, mouse_up, workspace, e-1"
 
-      ] ++ builtins.genList (x: (bind "${super} + ${toString x}" (dsp.focus "workspace" "${toString x}"))) 10
-        ++ builtins.genList (x: (bind "${super} + SHIFT + ${toString x}" (dsp.moveToWorkspace "${toString x}"))) 10;
+      ] ++ builtins.genList (x: (bind "${super} + ${toString (x + 1)}" (dsp.focus "workspace" "${toString (x + 1)}"))) 9
+        ++ builtins.genList (x: (bind "${super} + SHIFT + ${toString (x + 1)}" (dsp.moveToWorkspace "${toString (x + 1)}"))) 9;
 
       # bindm = [
       #   "${super}, mouse:272, movewindow"
